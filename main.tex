@@ -1,0 +1,148 @@
+% !TeX program = pdflatex
+% !BIB program = bibtex
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Based on the Masters/Doctoral Thesis LaTeX template, version 2.5
+% http://www.LaTeXTemplates.com  (Vel, Steve Gunn, Sunil Patel)
+% Template license: CC BY-NC-SA 3.0
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+
+\documentclass[
+11pt,
+oneside,
+english,
+onehalfspacing,
+%draft,
+headsepline,
+]{Thesis}
+
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{mathpazo} % Palatino
+\usepackage[backend=bibtex,style=numeric,citestyle=numeric,natbib=true]{biblatex}
+\usepackage[autostyle=true]{csquotes}
+\usepackage{amsmath,amssymb,amsfonts}
+\usepackage{algorithmic}
+\usepackage{graphicx}
+\usepackage[export]{adjustbox}
+\usepackage{xcolor,colortbl}
+\usepackage[font={small}]{caption}
+\usepackage{subcaption}
+\usepackage{float}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{multicol}
+\usepackage{array,ragged2e}
+\usepackage{enumitem}
+\usepackage{listings}
+\usepackage{url}
+\usepackage{xspace}
+\usepackage{ifthen}
+\usepackage{tcolorbox}
+\usepackage[para]{footmisc}
+
+\input{macro}
+
+\lstset{language=Java, basicstyle=\small\ttfamily, breaklines=true}
+
+\addbibresource{references.bib}
+
+\graphicspath{{figs/}{figs/generated/}}
+
+\geometry{
+	paper=a4paper,
+	inner=2.5cm,
+	outer=3.8cm,
+	bindingoffset=.5cm,
+	top=1.5cm,
+	bottom=1.5cm,
+}
+
+%----------------------------------------------------------------------------------------
+%	THESIS INFORMATION (TODO: check every field)
+%----------------------------------------------------------------------------------------
+
+\thesistitle{TODO: Thesis Title}
+\supervisor{Prof. Simone \textsc{Scalabrino}}
+\examiner{}
+\degree{TODO: Degree Name}
+\author{Angelo \textsc{Trotta}}
+\addresses{}
+\subject{TODO: Subject}
+\keywords{}
+\university{\href{https://www.unimol.it/}{Università degli Studi del Molise}}
+\department{\href{http://dipbioter.unimol.it/}{Dipartimento di Bioscienze e Territorio}}
+\newcommand{\studentid}{TODO}
+\newcommand{\academicyear}{2025/2026}
+
+\AtBeginDocument{
+	\hypersetup{pdftitle=\ttitle}
+	\hypersetup{pdfauthor=\authorname}
+	\hypersetup{pdfkeywords=\keywordnames}
+}
+
+\begin{document}
+
+\frontmatter
+\pagestyle{plain}
+
+\begin{titlepage}
+	\begin{center}
+		\includegraphics[width=0.35\textwidth]{logo}
+
+		\vspace{0.75cm}
+		{\scshape\huge \univname\par}\vspace{0.15cm}
+		{\scshape\Large \deptname\par}\vspace{1cm}
+
+		{\Large Corso di Laurea Magistrale in}\\[0.05cm]
+		\textsc{\Large \degreename}\\[1cm]
+		{\Large Tesi in}\\[0.05cm]
+		\textsc{\Large \subjectname}\\[1cm]
+
+		{\huge \bfseries \ttitle\par}\vspace{1.5cm}
+
+		\begin{minipage}[t]{0.95\textwidth}
+			\Large \emph{Candidato:}\\
+			\authorname\\[0.1cm]
+			\emph{Matricola:} \studentid
+		\end{minipage}
+		\begin{minipage}[t]{0.95\textwidth}
+			\begin{flushright}\Large
+				\emph{Relatore:}\\
+				\href{https://dibt.unimol.it/staff/sscalabrino/home/}{\supname}\\[0.3cm]
+				\emph{Co-Relatore:}\\
+				\href{https://scholar.google.com/citations?user=AdVTnyQAAAAJ&hl=it}{Dr. Antonio \textsc{Vitale}}
+			\end{flushright}
+		\end{minipage}\\[1.5cm]
+
+		\vfill
+		\centerline{\Large Anno Accademico \academicyear}
+	\end{center}
+\end{titlepage}
+
+\pagenumbering{gobble}
+\newpage\pagenumbering{Roman}
+
+\tableofcontents
+\listoffigures
+\listoftables
+
+\mainmatter
+\pagestyle{thesis}
+
+\include{Chapters/Chapter1}
+\include{Chapters/Chapter2}
+\include{Chapters/Chapter3}
+\include{Chapters/Chapter4}
+\include{Chapters/Chapter5}
+
+%\appendix
+%\include{Appendices/AppendixA}
+
+\renewcommand{\mkbibnamegiven}[1]{\textsc{#1}}
+\renewcommand{\mkbibnamefamily}[1]{\textsc{#1}}
+\renewcommand{\mkbibnameprefix}[1]{\textsc{#1}}
+\renewcommand{\mkbibnamesuffix}[1]{\textsc{#1}}
+
+\printbibliography[heading=bibintoc]
+
+\end{document}

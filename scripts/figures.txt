@@ -1,0 +1,4 @@
+# Figures taken from the project repository, one per line:
+#   <source path relative to the project root>  [name in figs/generated/]
+# The name is optional: by default the source file name is kept. Example:
+#   data/results/phase6m/plots/png/score_distributions.png  scores.png
